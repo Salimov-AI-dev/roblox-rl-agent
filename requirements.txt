@@ -1,0 +1,14 @@
+# =============================================================================
+# Зависимости для venv на ХОСТЕ (Windows / macOS / Linux)
+#
+# Установка:
+#   python -m venv .venv
+#   .venv\Scripts\activate          # Windows PowerShell
+#   pip install -r requirements.txt
+#
+# ВАЖНО: модуль import cv2 ставится пакетом opencv-python, НЕ cv2!
+#   pip install cv2          <- ОШИБКА "No matching distribution found"
+#   pip install opencv-python <- правильно
+# =============================================================================
+
+-r host/requirements-host.txt

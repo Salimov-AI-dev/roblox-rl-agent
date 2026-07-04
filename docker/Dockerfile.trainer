@@ -1,0 +1,28 @@
+# =============================================================================
+# Dockerfile.trainer — образ только для RL-тренера и HTTP API.
+# Захват экрана и клавиатура здесь НЕ используются (они на хосте).
+# =============================================================================
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Системные зависимости для Pillow/numpy (без GUI)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY docker/requirements-trainer.txt /app/requirements-trainer.txt
+RUN pip install --no-cache-dir -r /app/requirements-trainer.txt
+
+COPY trainer/ /app/trainer/
+
+# models/ и logs/ монтируются как volumes из docker-compose
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app/trainer
+
+WORKDIR /app/trainer
+
+# По умолчанию поднимаем API; train.py запускается отдельной командой
+CMD ["python", "server.py"]

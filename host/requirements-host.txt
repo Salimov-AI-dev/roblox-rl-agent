@@ -1,0 +1,19 @@
+# Зависимости хостовой части (захват экрана, ввод, OpenCV).
+# Устанавливать в venv на машине, где запущен Roblox — НЕ в Docker.
+#
+#   cd roblox-rl-agent
+#   python -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r host/requirements-host.txt
+#   # или из корня: pip install -r requirements.txt
+
+mss>=9.0.0
+
+# OpenCV: в коде import cv2, но имя пакета в pip — opencv-python
+opencv-python>=4.8.0
+
+numpy>=1.24.0
+pynput>=1.7.6
+pyyaml>=6.0
+requests>=2.31.0
+Pillow>=10.0.0

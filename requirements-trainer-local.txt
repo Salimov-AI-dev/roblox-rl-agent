@@ -1,0 +1,10 @@
+# =============================================================================
+# Опционально: локальный venv для trainer/ БЕЗ Docker (отладка server.py, rl_env)
+# Обычно тренер запускают в Docker — этот файл не обязателен.
+#
+#   python -m venv .venv-trainer
+#   .venv-trainer\Scripts\activate
+#   pip install -r requirements-trainer-local.txt
+# =============================================================================
+
+-r docker/requirements-trainer.txt

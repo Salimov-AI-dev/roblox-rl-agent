@@ -1,0 +1,23 @@
+# =============================================================================
+# docker-compose.yml — только тренировочный сервер в контейнере.
+# Хостовый screen_agent.py запускается на машине вне Docker.
+# =============================================================================
+
+services:
+  trainer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.trainer
+    container_name: roblox-rl-trainer
+    ports:
+      - "8000:8000"
+    volumes:
+      # Чекпоинты модели — доступны и хосту, и контейнеру
+      - ./models:/app/models
+      # Логи TensorBoard
+      - ./logs:/app/logs
+      # Конфиг можно править без пересборки образа
+      - ./trainer/config.yaml:/app/trainer/config.yaml:ro
+    environment:
+      - TRAINER_MODE=train
+    restart: unless-stopped
